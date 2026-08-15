@@ -1,0 +1,433 @@
+<Window x:Class="AnxACv3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="AnxAC v3"
+        Width="860"
+        Height="760"
+        MinWidth="760"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip"
+        Background="Transparent"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Closing="Window_Closing">
+
+    <Border Margin="12"
+            Background="{StaticResource CanvasBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="14">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Color="Black" Opacity="0.62" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="62" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <!-- Custom title bar -->
+            <Border x:Name="HeaderDragArea"
+                    Grid.Row="0"
+                    Background="Transparent"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="HeaderDragArea_MouseLeftButtonDown">
+                <Grid Margin="20,0,12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock FontSize="19" FontWeight="SemiBold" TextWrapping="NoWrap">
+                            <Run Text="AnxAC " />
+                            <Run Text="v3" Foreground="{StaticResource BrandActiveBrush}" />
+                        </TextBlock>
+                        <TextBlock Margin="0,2,0,0"
+                                   Style="{StaticResource EyebrowText}"
+                                   Text="PERFORMANCE AUTOCLICKER"
+                                   TextWrapping="NoWrap" />
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Margin="0,0,14,0"
+                            Padding="10,6"
+                            VerticalAlignment="Center"
+                            Background="#17171B"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="15">
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="13" Height="13" Margin="0,0,7,0">
+                                <Ellipse x:Name="StatusGlow" Fill="#60545858">
+                                    <Ellipse.Effect>
+                                        <BlurEffect Radius="6" />
+                                    </Ellipse.Effect>
+                                </Ellipse>
+                                <Ellipse x:Name="StatusLed" Width="7" Height="7" Fill="{StaticResource MutedTextBrush}" />
+                            </Grid>
+                            <TextBlock x:Name="StatusTextBlock"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       Text="INATIVO"
+                                       TextWrapping="NoWrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="MinimizeButton"
+                                Margin="0,0,2,0"
+                                Content="−"
+                                ToolTip="Minimizar"
+                                Style="{StaticResource IconButton}"
+                                Click="MinimizeButton_Click" />
+                        <Button x:Name="CloseButton"
+                                Content="×"
+                                ToolTip="Fechar"
+                                Style="{StaticResource CloseButton}"
+                                Click="CloseButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bento content -->
+            <ScrollViewer Grid.Row="1"
+                          Padding="20,18,14,10"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Left click -->
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="Clique esquerdo" />
+                                    <TextBlock Margin="0,3,0,0" Style="{StaticResource SecondaryText}" Text="Ataque e interação primária" />
+                                </StackPanel>
+                                <ToggleButton x:Name="LeftClickToggle"
+                                              Grid.Column="1"
+                                              AutomationProperties.Name="Ativar clique esquerdo"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="ClickControl_Changed"
+                                              Unchecked="ClickControl_Changed" />
+                            </Grid>
+
+                            <Grid Margin="0,22,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource SecondaryText}" Text="CPS base" />
+                                <Border Grid.Column="1" Padding="8,3" Background="#25252B" CornerRadius="5">
+                                    <TextBlock x:Name="LeftCpsValueTextBlock"
+                                               MinWidth="18"
+                                               HorizontalAlignment="Center"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrandActiveBrush}"
+                                               Text="12"
+                                               TextWrapping="NoWrap" />
+                                </Border>
+                            </Grid>
+                            <Slider x:Name="LeftCpsSlider"
+                                    Margin="0,9,0,0"
+                                    Value="12"
+                                    Style="{StaticResource CpsSlider}"
+                                    ValueChanged="CpsSlider_ValueChanged" />
+                            <Grid Margin="0,0,0,13">
+                                <TextBlock Style="{StaticResource EyebrowText}" Text="1" />
+                                <TextBlock HorizontalAlignment="Right" Style="{StaticResource EyebrowText}" Text="50" />
+                            </Grid>
+                            <CheckBox x:Name="LeftHumanizationCheckBox"
+                                      Content="Randomização humana (±2 CPS)"
+                                      IsChecked="True"
+                                      Style="{StaticResource ModernCheckBox}"
+                                      Checked="ClickControl_Changed"
+                                      Unchecked="ClickControl_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right click -->
+                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="Clique direito" />
+                                    <TextBlock Margin="0,3,0,0" Style="{StaticResource SecondaryText}" Text="Uso e interação secundária" />
+                                </StackPanel>
+                                <ToggleButton x:Name="RightClickToggle"
+                                              Grid.Column="1"
+                                              AutomationProperties.Name="Ativar clique direito"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="ClickControl_Changed"
+                                              Unchecked="ClickControl_Changed" />
+                            </Grid>
+
+                            <Grid Margin="0,22,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource SecondaryText}" Text="CPS base" />
+                                <Border Grid.Column="1" Padding="8,3" Background="#25252B" CornerRadius="5">
+                                    <TextBlock x:Name="RightCpsValueTextBlock"
+                                               MinWidth="18"
+                                               HorizontalAlignment="Center"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrandActiveBrush}"
+                                               Text="12"
+                                               TextWrapping="NoWrap" />
+                                </Border>
+                            </Grid>
+                            <Slider x:Name="RightCpsSlider"
+                                    Margin="0,9,0,0"
+                                    Value="12"
+                                    Style="{StaticResource CpsSlider}"
+                                    ValueChanged="CpsSlider_ValueChanged" />
+                            <Grid Margin="0,0,0,13">
+                                <TextBlock Style="{StaticResource EyebrowText}" Text="1" />
+                                <TextBlock HorizontalAlignment="Right" Style="{StaticResource EyebrowText}" Text="50" />
+                            </Grid>
+                            <CheckBox x:Name="RightHumanizationCheckBox"
+                                      Content="Randomização humana (±2 CPS)"
+                                      IsChecked="True"
+                                      Style="{StaticResource ModernCheckBox}"
+                                      Checked="ClickControl_Changed"
+                                      Unchecked="ClickControl_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Behavior -->
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionTitle}" Text="Comportamento" />
+                            <TextBlock Margin="0,3,0,16" Style="{StaticResource SecondaryText}" Text="Regras de ativação dos cliques" />
+
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Text="Hold to Click" />
+                                    <TextBlock Margin="0,2,0,0" Style="{StaticResource SecondaryText}" Text="Clica enquanto o botão físico estiver pressionado" />
+                                </StackPanel>
+                                <ToggleButton x:Name="HoldToClickToggle"
+                                              Grid.Column="1"
+                                              IsChecked="True"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="BehaviorControl_Changed"
+                                              Unchecked="BehaviorControl_Changed" />
+                            </Grid>
+
+                            <Border Height="1" Margin="0,0,0,15" Background="{StaticResource BorderBrush}" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Text="Inventários / menus / chat" />
+                                    <TextBlock Margin="0,2,0,0" Style="{StaticResource SecondaryText}" Text="Não suspender cliques em interfaces abertas" />
+                                </StackPanel>
+                                <ToggleButton x:Name="AllowInMenusToggle"
+                                              Grid.Column="1"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="BehaviorControl_Changed"
+                                              Unchecked="BehaviorControl_Changed" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Minecraft compatibility -->
+                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="Compatibilidade Minecraft" />
+                                    <TextBlock Margin="0,3,0,0" Style="{StaticResource SecondaryText}" Text="Restringir ao cliente detectado" />
+                                </StackPanel>
+                                <ToggleButton x:Name="MinecraftOnlyToggle"
+                                              Grid.Column="1"
+                                              IsChecked="True"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="MinecraftOnlyToggle_Changed"
+                                              Unchecked="MinecraftOnlyToggle_Changed" />
+                            </Grid>
+
+                            <Border Margin="0,16,0,12"
+                                    Padding="11,9"
+                                    Background="#151519"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="7">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse x:Name="DetectedWindowLed"
+                                             Width="7"
+                                             Height="7"
+                                             Margin="0,0,9,0"
+                                             VerticalAlignment="Center"
+                                             Fill="{StaticResource MutedTextBrush}" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock x:Name="DetectedWindowTextBlock"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Text="Nenhuma janela detectada"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   TextWrapping="NoWrap" />
+                                        <TextBlock x:Name="DetectedProcessTextBlock"
+                                                   Margin="0,2,0,0"
+                                                   Style="{StaticResource EyebrowText}"
+                                                   Text="AGUARDANDO JAVAW.EXE"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   TextWrapping="NoWrap" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Margin="8,0,0,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Foreground="{StaticResource MutedTextBrush}"
+                                               Text="◎" />
+                                </Grid>
+                            </Border>
+
+                            <Button x:Name="ManualAttachButton"
+                                    Content="Anexar janela manualmente"
+                                    Style="{StaticResource BaseButton}"
+                                    Click="ManualAttachButton_Click" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Sounds -->
+                    <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="Sons de clique" />
+                                    <TextBlock Margin="0,3,0,0" Style="{StaticResource SecondaryText}" Text="Feedback de áudio não bloqueante" />
+                                </StackPanel>
+                                <ToggleButton x:Name="AsyncSoundsToggle"
+                                              Grid.Column="1"
+                                              Style="{StaticResource ToggleSwitch}"
+                                              Checked="SoundControl_Changed"
+                                              Unchecked="SoundControl_Changed" />
+                            </Grid>
+
+                            <TextBlock Margin="0,17,0,7" Style="{StaticResource EyebrowText}" Text="PERFIL DE SWITCH" />
+                            <ComboBox x:Name="SoundProfileComboBox"
+                                      SelectedIndex="0"
+                                      Style="{StaticResource ModernComboBox}"
+                                      SelectionChanged="SoundProfileComboBox_SelectionChanged">
+                                <ComboBoxItem Content="Logitech G Pro" Tag="LogitechGPro" />
+                                <ComboBoxItem Content="Logitech Generic" Tag="LogitechGeneric" />
+                                <ComboBoxItem Content="Razer Switch" Tag="RazerSwitch" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Global hotkeys -->
+                    <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SectionTitle}" Text="Atalhos globais" />
+                            <TextBlock Margin="0,3,0,15" Style="{StaticResource SecondaryText}" Text="Clique no atalho para redefinir" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Text="Ligar / desligar" />
+                                    <TextBlock Margin="0,2,0,0" Style="{StaticResource EyebrowText}" Text="AUTOCLICKER" />
+                                </StackPanel>
+                                <Button x:Name="ToggleClickerHotkeyButton"
+                                        Grid.Column="1"
+                                        Content="F6"
+                                        ToolTip="Clique e pressione o novo atalho"
+                                        Style="{StaticResource HotkeyButton}"
+                                        Click="HotkeyButton_Click" />
+                            </Grid>
+
+                            <Border Height="1" Margin="0,0,0,12" Background="{StaticResource BorderBrush}" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Text="Ocultar / exibir UI" />
+                                    <TextBlock Margin="0,2,0,0" Style="{StaticResource EyebrowText}" Text="VISIBILIDADE" />
+                                </StackPanel>
+                                <Button x:Name="ToggleUiHotkeyButton"
+                                        Grid.Column="1"
+                                        Content="Insert"
+                                        ToolTip="Clique e pressione o novo atalho"
+                                        Style="{StaticResource HotkeyButton}"
+                                        Click="HotkeyButton_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Small footer / resize affordance -->
+            <Grid Grid.Row="2" Margin="20,0,14,8">
+                <TextBlock VerticalAlignment="Center"
+                           Style="{StaticResource EyebrowText}"
+                           Text="ANXAC ENGINE • READY"
+                           TextWrapping="NoWrap" />
+                <ResizeGrip HorizontalAlignment="Right" VerticalAlignment="Bottom" Foreground="{StaticResource MutedTextBrush}" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
